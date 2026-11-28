@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex stats"] 1795115210.66029 "stats.aux" "stats.bbl" "stats" 1795115793.79702 0
+["bibtex stats"] 1795614459.88323 "stats.aux" "stats.bbl" "stats" 1795615797.12328 0
   "./stats.bib" 1795115776.38821 1775 0b028edce061f477c2db6e1863f1053d ""
   "/Users/sadielee/Library/TinyTeX/texmf-dist/bibtex/bst/base/abbrv.bst" 1292289607 20329 b5fed53e10044d0f8112183785c759b1 ""
-  "stats.aux" 1795115793.74755 5863 cb82a90c3e792bd47b9d1e8866cb06de "pdflatex"
+  "stats.aux" 1795615797.07814 5863 1d05b19878656a8a7941b882f5497766 "pdflatex"
   (generated)
   "stats.bbl"
   "stats.blg"
   (rewritten before read)
-["pdflatex"] 1795115791.1779 "/Users/sadielee/Projects/stat/writing/stats.tex" "stats.pdf" "stats" 1795115793.79713 0
+["pdflatex"] 1795615794.52401 "/Users/sadielee/Projects/stat/writing/stats.tex" "stats.pdf" "stats" 1795615797.1234 0
   "/Users/sadielee/Library/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/Users/sadielee/Library/TinyTeX/texmf-dist/fonts/tfm/adobe/helvetic/phvb7t.tfm" 1136768653 2240 eb56c13537f4d8a0bd3fafc25572b1bd ""
   "/Users/sadielee/Library/TinyTeX/texmf-dist/fonts/tfm/adobe/helvetic/phvb8r.tfm" 1136768653 4484 b828043cbd581d289d955903c1339981 ""
@@ -88,7 +88,7 @@
   "/Users/sadielee/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1794258175 92939 a4ec6787c67b3ba83606c6578b9b0dfc ""
   "/Users/sadielee/Library/TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt" 1790220368 2256442 8672a1d65b411b9595e0638f20230b7d ""
   "/Users/sadielee/Library/TinyTeX/texmf.cnf" 1790273298.16 708 85fd07691b6294ba94c59dbc62380410 ""
-  "/Users/sadielee/Projects/stat/writing/stats.tex" 1795115790.93912 16213 b61a693c265bd26e1ed774e94057fc8f ""
+  "/Users/sadielee/Projects/stat/writing/stats.tex" 1795615794.33782 16246 ecd5fa1a88ae28dca200eac9461306a9 ""
   "figs/01_empirical_dist.png" 1795115776.33089 95678 9f7b4637be6df91837c4f3ac99c5d3e7 ""
   "figs/02_qq.png" 1795115776.3328 667651 a4e46425e8c655c68838486a5bd82f34 ""
   "figs/03_fits.png" 1795115776.33395 231179 607dd79b9eb185b8fc46b6f964ac6641 ""
@@ -96,10 +96,10 @@
   "figs/06_lombscargle.png" 1795115776.3365 173840 1d07513551fedb73bff1744843f77a6c ""
   "figs/08_fpca.png" 1795115776.33837 142311 dba201821d2168e291387c33f69a7d01 ""
   "figs/seasonality.png" 1795115776.34371 1280413 7dae768fcff24148b550db379b10c8db ""
-  "stats.aux" 1795115793.74755 5863 cb82a90c3e792bd47b9d1e8866cb06de "pdflatex"
-  "stats.bbl" 1795115776.38372 305 a1342f798d9d4b134bce9ec76d24bcdf "bibtex stats"
-  "stats.out" 1795115793.74819 3354 508af8a6d74007b0ef115e88d3d6b13a "pdflatex"
-  "stats.tex" 1795115790.93912 16213 b61a693c265bd26e1ed774e94057fc8f ""
+  "stats.aux" 1795615797.07814 5863 1d05b19878656a8a7941b882f5497766 "pdflatex"
+  "stats.bbl" 1795614459.91323 305 a1342f798d9d4b134bce9ec76d24bcdf "bibtex stats"
+  "stats.out" 1795615797.07871 3354 ad2080ab362f69f1bdccc78b53f6c26f "pdflatex"
+  "stats.tex" 1795615794.33782 16246 ecd5fa1a88ae28dca200eac9461306a9 ""
   (generated)
   "stats.aux"
   "stats.log"
