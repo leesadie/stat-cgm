@@ -134,6 +134,8 @@ INPUT /Users/sadielee/Library/TinyTeX/texmf-dist/fonts/tfm/adobe/helvetic/phvr7t
 INPUT /Users/sadielee/Library/TinyTeX/texmf-dist/fonts/tfm/adobe/helvetic/phvr7t.tfm
 INPUT /Users/sadielee/Library/TinyTeX/texmf-dist/fonts/tfm/adobe/helvetic/phvb7t.tfm
 INPUT /Users/sadielee/Library/TinyTeX/texmf-dist/fonts/tfm/adobe/helvetic/phvb7t.tfm
+INPUT /Users/sadielee/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
+INPUT /Users/sadielee/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
 INPUT ./figs/01_empirical_dist.png
 INPUT ./figs/01_empirical_dist.png
 INPUT ./figs/01_empirical_dist.png
@@ -162,8 +164,6 @@ INPUT ./figs/02_qq.png
 INPUT ./figs/02_qq.png
 INPUT ./figs/02_qq.png
 INPUT ./figs/02_qq.png
-INPUT /Users/sadielee/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
-INPUT /Users/sadielee/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
 INPUT /Users/sadielee/Library/TinyTeX/texmf-dist/fonts/tfm/adobe/helvetic/phvb7t.tfm
 INPUT ./figs/03_fits.png
 INPUT ./figs/03_fits.png
@@ -180,11 +180,6 @@ INPUT /Users/sadielee/Library/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmsy9.tfm
 INPUT /Users/sadielee/Library/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm
 INPUT /Users/sadielee/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex9.tfm
 INPUT /Users/sadielee/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
-INPUT ./figs/seasonality.png
-INPUT ./figs/seasonality.png
-INPUT ./figs/seasonality.png
-INPUT ./figs/seasonality.png
-INPUT ./figs/seasonality.png
 INPUT ./figs/04_acf.png
 INPUT ./figs/04_acf.png
 INPUT ./figs/04_acf.png
@@ -212,6 +207,7 @@ INPUT ./stats.out
 INPUT /Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb
 INPUT /Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb
 INPUT /Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb
+INPUT /Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb
 INPUT /Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb
 INPUT /Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb
 INPUT /Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb

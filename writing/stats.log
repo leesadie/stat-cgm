@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.9.24)  25 NOV 2026 09:09
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.9.24)  3 DEC 2026 16:43
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -351,7 +351,7 @@ Package hyperref Info: Link coloring ON on input line 23.
 
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
-<figs/01_empirical_dist.png, id=82, 620.3175pt x 392.667pt>
+<figs/01_empirical_dist.png, id=62, 620.3175pt x 392.667pt>
 File: figs/01_empirical_dist.png Graphic file (type png)
 <use figs/01_empirical_dist.png>
 Package pdftex.def Info: figs/01_empirical_dist.png  used on input line 43.
@@ -359,63 +359,58 @@ Package pdftex.def Info: figs/01_empirical_dist.png  used on input line 43.
  [1
 
 {/Users/sadielee/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/Users/sadielee/Library/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc} <./figs/01_empirical_dist.png>]
-<figs/02_qq.png, id=95, 1292.9103pt x 667.0521pt>
+<figs/02_qq.png, id=76, 1292.9103pt x 667.0521pt>
 File: figs/02_qq.png Graphic file (type png)
 <use figs/02_qq.png>
 Package pdftex.def Info: figs/02_qq.png  used on input line 51.
 (pdftex.def)             Requested size: 399.21791pt x 205.95956pt.
-<figs/03_fits.png, id=98, 620.3175pt x 392.667pt>
+<figs/03_fits.png, id=79, 620.3175pt x 392.667pt>
 File: figs/03_fits.png Graphic file (type png)
 <use figs/03_fits.png>
 Package pdftex.def Info: figs/03_fits.png  used on input line 78.
 (pdftex.def)             Requested size: 354.86412pt x 224.63138pt.
  [2 <./figs/02_qq.png>] [3 <./figs/03_fits.png>]
-<figs/seasonality.png, id=117, 6679.95625pt x 2372.865pt>
-File: figs/seasonality.png Graphic file (type png)
-<use figs/seasonality.png>
-Package pdftex.def Info: figs/seasonality.png  used on input line 126.
-(pdftex.def)             Requested size: 399.21791pt x 141.78644pt.
-<figs/04_acf.png, id=119, 1004.0712pt x 354.3639pt>
+<figs/04_acf.png, id=98, 1004.0712pt x 354.3639pt>
 File: figs/04_acf.png Graphic file (type png)
 <use figs/04_acf.png>
-Package pdftex.def Info: figs/04_acf.png  used on input line 138.
+Package pdftex.def Info: figs/04_acf.png  used on input line 128.
 (pdftex.def)             Requested size: 399.21791pt x 140.89412pt.
- [4 <./figs/seasonality.png>]
-<figs/06_lombscargle.png, id=130, 572.3784pt x 281.1303pt>
+ [4 <./figs/04_acf.png>]
+<figs/06_lombscargle.png, id=109, 572.3784pt x 281.1303pt>
 File: figs/06_lombscargle.png Graphic file (type png)
 <use figs/06_lombscargle.png>
-Package pdftex.def Info: figs/06_lombscargle.png  used on input line 164.
+Package pdftex.def Info: figs/06_lombscargle.png  used on input line 154.
 (pdftex.def)             Requested size: 354.86412pt x 174.2947pt.
- [5 <./figs/04_acf.png>] [6 <./figs/06_lombscargle.png>]
-<figs/08_fpca.png, id=144, 416.0343pt x 325.215pt>
+ [5 <./figs/06_lombscargle.png>]
+<figs/08_fpca.png, id=119, 416.0343pt x 325.215pt>
 File: figs/08_fpca.png Graphic file (type png)
 <use figs/08_fpca.png>
-Package pdftex.def Info: figs/08_fpca.png  used on input line 214.
+Package pdftex.def Info: figs/08_fpca.png  used on input line 188.
 (pdftex.def)             Requested size: 266.14978pt x 208.04756pt.
- (./stats.bbl
+ [6 <./figs/08_fpca.png>] (./stats.bbl
 LaTeX Font Info:    Font shape `OT1/phv/m/it' in size <10> not available
-(Font)              Font shape `OT1/phv/m/sl' tried instead on input line 6.
-) [7 <./figs/08_fpca.png>] (./stats.aux)
+(Font)              Font shape `OT1/phv/m/sl' tried instead on input line 4.
+) [7] (./stats.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
  ***********
 Package rerunfilecheck Info: File `stats.out' has not changed.
-(rerunfilecheck)             Checksum: AD2080AB362F69F1BDCCC78B53F6C26F;3354.
+(rerunfilecheck)             Checksum: 9F764052DCBE36872CC27F226BE0D8E0;2559.
  ) 
 Here is how much of TeX's memory you used:
- 11057 strings out of 469061
- 178482 string characters out of 5457805
- 604365 words of memory out of 5000000
- 39997 multiletter control sequences out of 15000+600000
+ 11046 strings out of 469061
+ 178256 string characters out of 5457805
+ 604467 words of memory out of 5000000
+ 39988 multiletter control sequences out of 15000+600000
  646514 words of font info for 69 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 74i,7n,79p,1015b,456s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvro8a.pfb>
-Output written on stats.pdf (7 pages, 2510985 bytes).
+ 74i,8n,79p,1008b,456s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvro8a.pfb>
+Output written on stats.pdf (7 pages, 1376451 bytes).
 PDF statistics:
- 199 PDF objects out of 1000 (max. 8388607)
- 160 compressed objects within 2 object streams
- 40 named destinations out of 1000 (max. 500000)
- 188 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 189 PDF objects out of 1000 (max. 8388607)
+ 150 compressed objects within 2 object streams
+ 38 named destinations out of 1000 (max. 500000)
+ 143 words of extra memory for PDF output out of 10000 (max. 10000000)
 

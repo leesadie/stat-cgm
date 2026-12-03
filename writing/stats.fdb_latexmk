@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex stats"] 1795614459.88323 "stats.aux" "stats.bbl" "stats" 1795615797.12328 0
-  "./stats.bib" 1795115776.38821 1775 0b028edce061f477c2db6e1863f1053d ""
-  "/Users/sadielee/Library/TinyTeX/texmf-dist/bibtex/bst/base/abbrv.bst" 1292289607 20329 b5fed53e10044d0f8112183785c759b1 ""
-  "stats.aux" 1795615797.07814 5863 1d05b19878656a8a7941b882f5497766 "pdflatex"
+["bibtex stats"] 1796333473.26874 "stats.aux" "stats.bbl" "stats" 1796334196.28485 0
+  "./stats.bib" 1796329614.50516 3426 d068ca2ffb992a73dec269aba1332286 ""
+  "/Users/sadielee/Library/TinyTeX/texmf-dist/bibtex/bst/base/ieeetr.bst" 1292289607 18361 1a00e58565e7f19bf2b3e1bfb82254ae ""
+  "stats.aux" 1796334196.22902 5368 5c1cbd6e577d779c0f126b4c4506cdff "pdflatex"
   (generated)
   "stats.bbl"
   "stats.blg"
   (rewritten before read)
-["pdflatex"] 1795615794.52401 "/Users/sadielee/Projects/stat/writing/stats.tex" "stats.pdf" "stats" 1795615797.1234 0
+["pdflatex"] 1796334194.28268 "/Users/sadielee/Projects/stat/writing/stats.tex" "stats.pdf" "stats" 1796334196.28498 0
   "/Users/sadielee/Library/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/Users/sadielee/Library/TinyTeX/texmf-dist/fonts/tfm/adobe/helvetic/phvb7t.tfm" 1136768653 2240 eb56c13537f4d8a0bd3fafc25572b1bd ""
   "/Users/sadielee/Library/TinyTeX/texmf-dist/fonts/tfm/adobe/helvetic/phvb8r.tfm" 1136768653 4484 b828043cbd581d289d955903c1339981 ""
@@ -26,6 +26,7 @@
   "/Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb" 1248133631 36299 5f9df58c2139e7edcf37c8fca4bd384d ""
   "/Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb" 1248133631 36281 c355509802a035cadc5f15869451dcee ""
   "/Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1248133631 35752 024fb6c41858982481f6968b5fc26508 ""
+  "/Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb" 1248133631 32762 224316ccc9ad3ca0423a14971cfa7fc1 ""
   "/Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1248133631 32569 5e5ddc8df908dea60932f3c484a54c0d ""
   "/Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb" 1136849748 35941 f27169cc74234d5bd5e4cca5abafaabb ""
   "/Users/sadielee/Library/TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb" 1136849748 44648 23115b2a545ebfe2c526c3ca99db8b95 ""
@@ -88,18 +89,17 @@
   "/Users/sadielee/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1794258175 92939 a4ec6787c67b3ba83606c6578b9b0dfc ""
   "/Users/sadielee/Library/TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt" 1790220368 2256442 8672a1d65b411b9595e0638f20230b7d ""
   "/Users/sadielee/Library/TinyTeX/texmf.cnf" 1790273298.16 708 85fd07691b6294ba94c59dbc62380410 ""
-  "/Users/sadielee/Projects/stat/writing/stats.tex" 1795615794.33782 16246 ecd5fa1a88ae28dca200eac9461306a9 ""
-  "figs/01_empirical_dist.png" 1795115776.33089 95678 9f7b4637be6df91837c4f3ac99c5d3e7 ""
-  "figs/02_qq.png" 1795115776.3328 667651 a4e46425e8c655c68838486a5bd82f34 ""
+  "/Users/sadielee/Projects/stat/writing/stats.tex" 1796334194.09112 18149 bfca19b0cd66a56c7fe652ee3e560c4d ""
+  "figs/01_empirical_dist.png" 1796333441.3609 91233 6d6eefb0a06bcaea7ff4ade6c7d04eaf ""
+  "figs/02_qq.png" 1796333701.10215 623891 89ba1e1db793e79c9243bef127dbe8b5 ""
   "figs/03_fits.png" 1795115776.33395 231179 607dd79b9eb185b8fc46b6f964ac6641 ""
   "figs/04_acf.png" 1795115776.33481 172596 8b055fb96bc866bd6b6116e3df07b570 ""
   "figs/06_lombscargle.png" 1795115776.3365 173840 1d07513551fedb73bff1744843f77a6c ""
   "figs/08_fpca.png" 1795115776.33837 142311 dba201821d2168e291387c33f69a7d01 ""
-  "figs/seasonality.png" 1795115776.34371 1280413 7dae768fcff24148b550db379b10c8db ""
-  "stats.aux" 1795615797.07814 5863 1d05b19878656a8a7941b882f5497766 "pdflatex"
-  "stats.bbl" 1795614459.91323 305 a1342f798d9d4b134bce9ec76d24bcdf "bibtex stats"
-  "stats.out" 1795615797.07871 3354 ad2080ab362f69f1bdccc78b53f6c26f "pdflatex"
-  "stats.tex" 1795615794.33782 16246 ecd5fa1a88ae28dca200eac9461306a9 ""
+  "stats.aux" 1796334196.22902 5368 5c1cbd6e577d779c0f126b4c4506cdff "pdflatex"
+  "stats.bbl" 1796333473.2788 1210 27ae32c9c435026ea9d3a16d8b25741d "bibtex stats"
+  "stats.out" 1796334196.22954 2559 9f764052dcbe36872cc27f226be0d8e0 "pdflatex"
+  "stats.tex" 1796334194.09112 18149 bfca19b0cd66a56c7fe652ee3e560c4d ""
   (generated)
   "stats.aux"
   "stats.log"
