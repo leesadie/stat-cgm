@@ -7,6 +7,8 @@
 \usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
 
 % Figs and tables
 \usepackage{float}
@@ -26,17 +28,17 @@
 
 \section{Introduction}
 
-While continuous glucose monitor (CGM) data has been well examined with respect to derived clinical features, e.g., time in range and the glycemic management index, no comprehensive treatment of its statistical characteristics as a time series currently exists. This work aims to present exploratory data analysis on the time series data and investigate the nature of the data to inform prediction and forecasting tasks. 
-
-To preface, a CGM is a sensor that provides an approximation of a patient’s true blood glucose by measuring interstitial glucose. Depending on the sensor, estimated glucose is logged at discrete intervals such as 5-minutes (e.g., Dexcom G6/G7) or 1-minute (e.g., FreeStyle Libre 3).
-
-Our data includes a cohort of 307 pediatric patients using a Dexcom G7 CGM on multiple daily injection therapy, with estimated glucose in mg/dL. We examine this data from several lenses including classical time domain analysis, frequency domain analysis, and functional data analysis.
+While continuous glucose monitor (CGM) data has been well examined with respect to derived clinical metrics such as time in range and the glycemic management index in patients living with type 1 diabetes, less work has been done to explore its statistical characteristics as a time series. Further motivating a shift from clinical metrics to the full time series, initial work found that patients with similar clinical metrics exhibit different glucose dynamics, e.g., fluctuations and periodicity (Appendix A). We present findings from exploratory data analysis on the CGM time series, with the particular aim of informing prediction and forecasting tasks. The code is available at \url{https://github.com/leesadie/stat-cgm}.
+\\
+To preface, a CGM is a subcutaneous sensor that provides an estimate of a patient's true blood glucuose by measuring glucose in the interstitial fluid. Depending on the sensor, estimated glucose is logged at discrete intervals such as every 15 minutes (e.g., FreeStyle Libre 2), every 5 minutes (e.g., Dexcom G6/G7), or every 1 minute (e.g., FreeStyle Libre 3). Our data includes a cohort of 100 pediatric patients using a Dexcom G6 or G7 CGM with 1 year of data and estimated glucose units in mg/dL. We examine the data from the lens of time-domain analysis and functional data analysis.
 
 \section{Time Domain Analysis}
 
 \subsection{Empirical and Theoretical Distribution}
 
-In many cases, a time series is non-Gaussian and thus the data do not follow a standard normal distribution \cite{grunwaldnongaussian}. For our CGM data, we would like to know what forms of non-normality are present and what theoretical distribution best fits the data, if any. Looking at the distribution of the empirical data across a population of 100 patients with 1 year of data, it is clear that the data are not normally distributed (Figure \ref{fig:01}). Note that the spike at $400$ is due to the Dexcom G7 sensor logging 'HIGH' at any glucose value past $400$; values logged as 'HIGH' were clipped at $400$ for simplicity. 
+In many cases, a time series is non-Gaussian and thus the data do not follow a standard normal distribution \cite{grunwaldnongaussian}. For our CGM data, we would like to examine what forms of non-normality are present and what theoretical distribution best fits the data, if any. Understanding the distribution of the data can help with model selection and inform the preprocessing or postprocessing needed as many time series models assume normality.
+ 
+Looking at the distribution of the empirical data across the population, it is clear that the data are not normally distributed and appear to be right-skewed (Figure \ref{fig:01}). Note that the spike at 400 is due to the Dexcom sensors logging ‘HIGH’ for any glucose value past 400 mg/dL; these values were clipped at 400 rather than attempting to interpolate for simplicity. 
 
 \begin{figure}[H]
 \centering
@@ -44,179 +46,178 @@ In many cases, a time series is non-Gaussian and thus the data do not follow a s
 \caption{\label{fig:01}Empirical data distribution across 100 pediatric patients for 1 year of CGM data.}
 \end{figure}
 
-We confirm the non-normality across various timescales, where we aggregate the data, with quantile-quantile plots against a theoretical normal distribution (Figure \ref{fig:02}). These plots show that the non-normality of the data primarily comes in the form of heavy tails and a sharper center, with outliers occurring more frequently than a normal distribution. It does seem to be the case that the Central Limit Theorem still reasonably holds with the data, such that as the timescale increases, outliers are reduced and the Q-Q plots straighten out to some extent. Nevertheless, the overall non-normal shape still persists across timescales.
+We confirm the non-normality with excess kurtosis $\approx 0.6492$ and skewness $\approx 1.0041$, indicating heavier tails than a normal distribution and a high level of skew. A quantile-quantile (Q-Q) plot across the population also displays this shape (Figure \ref{fig:02}). This non-normality likely corresponds to the wider numeric spread of high glucose (hyperglycemia) from 180-400 mg/dL compared to low glucose (hypoglycemia) from 40-69.9 mg/dL.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.9\textwidth]{figs/02_qq.png}
-\caption{\label{fig:02}Quantile-quantile plots of the population across timescales.}
+\includegraphics[width=0.6\textwidth]{figs/02_qq_pop.png}
+\caption{\label{fig:02}Quantile-quantile plot of the population.}
 \end{figure}
 
-Quantitatively, Fisher's (excess) kurtosis is approximately $-0.39$ and skewness is approximately $0.62$ across the population, supporting the visual explanations. This also makes sense physiologically, given the wider numeric spread of hyperglycemia ($180-400$ mg/dL in a Dexcom G7 CGM) compared to hypoglycemia ($40-69.9$ mg/dL in a Dexcom G7 CGM).
+While these metrics demonstrate the general shape across the population, differences exist between patients: the range of kurtosis is $[-1.2402, 3.6586]$ and the range of skewness is $[-0.8345, 1.6128]$. The heterogeneity between patients should thus be considered when performing data processing, to find optimal ways for the data to be represented and summarized as input to a model.
 
-Across timescales for the population, we use a one-sample Kolmogrov-Smirnov test to compare the empirical distribution function of the data against four theoretical probability distributions: Log-Normal, Gamma, Student's T, and Normal. The Log-Normal distribution was found to have the lowest test statistic at approximately $0.07$ with a $p$-value $< 0.05$, followed by the Gamma distribution with test statistic approximately $0.08$ and $p$-value $< 0.05$. The test statistic represents the maximum absolute vertical distance between the ECDF and the reference theoretical distribution, where lower values indicate greater similarity. These results are further supported by the Akaike Information Criterion and Bayesian Information Criterion, with the Log-Normal distribution also having the lowest AIC and BIC scores (Table \ref{tab:01}).
+To examine if this non-normality holds for different timescales, e.g., if the heavier tails are right skew are present for a 1-hour window and a 2-week window, we randomly sample windows for each patient (Figure \ref{fig:03}). Visually, it seems that while some outliers are reduced, the general shape still persists.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figs/03_qq_time.png}
+\caption{\label{fig:03}Quantile-quantile plots of the population across timescales.}
+\end{figure}
+
+For all data in the population, we use a one-sample Kolmogorov-Smirnov test to compare the empirical cumulative distribution function (ECDF) of the data against five theoretical probability distributions: Log-Normal, Gamma, Student's T, Weibull, and Normal. The KS test statistic represents the maximum absolute vertical distance between the ECDF and the reference theoretical distribution, where lower values indicate greater similarity and a better fit. The Log-Normal distribution was found to have the lowest test statistic $\approx 0.0374$ with a p-value less than significance level $0.05$, followed by the Gamma distribution with test statistic $\approx 0.0374$ and p-value $< 0.05$. These results are further supported by the Akaike Information Criterion (AIC) and Bayesian Information Criterion (BIC), with the Log-Normal distribution also having the lowest AIC and BIC scores (Table \ref{tab:01}).
 
 \begin{table}[H]
 \centering
-\begin{tabular}{l c c c c}
+\begin{tabular}{llrrrr}
 \toprule
-\textbf{Distribution} & \textbf{KS Statistic} & \textbf{KS p-value} & \textbf{AIC} & \textbf{BIC} \\
+ & Distribution & KS Statistic & KS p-value & AIC & BIC \\
 \midrule
-Log-Normal & 0.068724 & 1.065493e-04 & 10624.492000 & 10639.321368 \\
-Gamma & 0.077960 & 6.354121e-06 & 10648.432390 & 10663.261758 \\
-Student's T & 0.134879 & 6.727296e-17 & 10717.962546 & 10732.791913 \\
-Normal & 0.112581 & 6.810378e-12 & 10787.739305 & 10797.625550 \\
+ & Log-Normal & 0.026875 & 0.000000 & 84320989.895939 & 84321031.384850 \\
+ & Chi-Squared & 0.037388 & 0.000000 & 84362075.740391 & 84362117.229302 \\
+ & Gamma & 0.037388 & 0.000000 & 84362075.740392 & 84362117.229303 \\
+ & Weibull & 0.054407 & 0.000000 & 84679066.486875 & 84679107.975786 \\
+ & Student's T & 0.069039 & 0.000000 & 85880465.757891 & 85880507.246802 \\
+ & Normal & 0.100477 & 0.000000 & 86047844.960977 & 86047872.620251 \\
 \bottomrule
 \end{tabular}
-\caption{\label{tab:01}KS, AIC, and BIC results for the population on the 1-month timescale, ordered by lowest AIC value.}
+\caption{\label{tab:01}KS, AIC, and BIC results for the population, ordered by lowest AIC value.}
 \end{table}
 
-Visually, we can also see that the Log-Normal distribution provides the best fit to the empirical data compared to the other theoretical distributions tested (Figure \ref{fig:03}). Similarly to the statistical results, the difference between the Log-Normal and the Gamma distributions does not seem substantial. More work is needed to test if the difference is statistically significant and if one distribution provides a better fit than the other, particularly for patient sub-populations.
+Plotting the theoretical distribution fits to the empirical data, we can also see that the Log-Normal distribution provides the best fit (Figure \ref{fig:04}). The difference between the Log-Normal and Gamma distributions does not seem substantial, although more work is needed to test if the difference is statistically significant. It would also be interesting to see if there are any relationships to patient phenotypes, e.g., if the Log-Normal distribution provides a better fit to patients with higher time above range ($>$180 mg/dL).
 
-\begin{figure}
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.8\textwidth]{figs/03_fits.png}
-\caption{\label{fig:03}Theoretical distribution fits to the empirical population data at the 1-month timescale.}
+\includegraphics[width=0.9\textwidth]{figs/04_fits.png}
+\caption{\label{fig:04}Theoretical distribution fits to the empirical population data.}
 \end{figure}
-
-It should be noted that this Log-Normal relationship to the empirical data does not persist on the individual patient level. For any given patient, as the timescale increases, the sample size decreases. For example, there are few data points for a patient at the 1-year timescale because we only have 1 year of data; thus we do not have many samples of years of data. Fitting a continuous probability density function to such few data points is then degenerate and statistical power is negligible. Intuitively, it also makes sense that individual variance decreases over longer timescales as daily highs and lows are averaged out, which then does not neatly span a full theoretical distribution.
 
 \subsection{Stationarity}
 
-We expect that the CGM data are in general non-stationary. Upon simple visual inspection of a single tracing, it seems fairly clear that the mean and variance are not constant over time. We thus test first for weak second-order stationarity. Second-order stationarity requires that (1) mean is constant over time, (2) variance is constant over time, and (3) autocovariance depends only on the time lag, not absolute time. Using a rolling Augmented Dickey-Fuller (ADF) test, we examine stationarity for 1 day, 1 week, and 1 month timescales, calculating the percentage of time across the year of data that a patient's glucose dynamics were stationary at that timescale. Across the population, it seems to be the case that shorter timescales such as 1 day are less stationary compared to longer timescales like 1 week or 1 month where daily fluctuations are smoothed (Table \ref{tab:stationarity}).
-
-\begin{table}[H]
-\centering
-\small
-\begin{tabular}{l c c c c c c c}
-\toprule
-\textbf{Timescale} & \textbf{Mean} & \textbf{SD} & \textbf{Median} & \textbf{Q25} & \textbf{Q75} & \textbf{Min} & \textbf{Max} \\
-\midrule
-1 Day & 41.641069 & 19.759313 & 39.979356 & 26.637981 & 57.849753 & 8.254888 & 83.516343 \\
-1 Week & 99.757069 & 2.181459 & 100.00 & 100.00 & 100.00 & 78.571429 & 100.00 \\
-1 Month & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 100.00 & 100.00 \\
-\bottomrule
-\end{tabular}
-\caption{\label{tab:stationarity}Distributions of rolling ADF tests across the population for different timescales.}
-\end{table}
-
-\subsection{Heteroscedasticity}
-
-Heteroscedasticity characterizes the variance of the residuals as non-constant over time. We would expect that estimated glucose is heteroscedastic both between patients and within an individual patient over time due to the presence of outliers, e.g., hyperglycemic or hypoglycemic excursions that deviate from a patient's baseline glucose levels. To test if heteroscedasticity is autoregressively conditional, that is, if glucose volatility is temporally clustered, we use Engle's ARCH test. Engle's ARCH test is a Lagrange Multiplier (LM) test that assesses the significance of autoregressive conditional heteroscedasticity (ARCH) effects by checking if the variance of residuals depends on past squared residuals. The null hypothesis is homoscedasticity where variance is constant over time. The results for the population and an individual patient both reject the null and show statistically significant conditional heteroscedasticity.
-
-\begin{table}[H]
-\centering
-\begin{tabular}{l c c c c}
-\toprule
-\textbf{Scope} & \textbf{LM Statistic} & \textbf{LM p-value} & \textbf{F Statistic} & \textbf{F p-value} \\
-\midrule
-Population & 6935.4018 & 0.0000e+00 & 1.6140e+03 & 0.0000e+00 \\
-Patient & 24.9880 & 1.4008e-04 & 5.1647e+00 & 1.2000e-04 \\
-\bottomrule
-\end{tabular}
-\caption{\label{tab:02}Engle's ARCH test results for the population and one patient.}
-\end{table}
-
-\subsection{Autocorrelation}
-
-Intuitively speaking, autocorrelation describes dependencies among temporally neighboring values along a time series and how quickly the dependencies die out. With the CGM data as a univariate time series $x_t$, where $x$ is sampled at discrete times $t$ (every 5 minutes in our case), the autocovariance function is conventional covariance applied to time-lagged versions of $x_t$. Autocorrelation is then obtained by dividing the autocovariance by the product of standard deviation. 
-
-For multiple lags and a given timescale, we plot the autocorrelation and partial autocorrelation, calculating the ACF and PACF for each patient and taking the mean over the population (Figure \ref{fig:04}).
+We expect that the CGM data are in general non-stationary, due to the effect of behavioral factors such as meals and activity, acute complications that occur such as diabetic ketoacidosis, onset of diabetes-related complications, and so on. That is, there are many factors that influence glucose and cause changes that are non-constant over time. Upon visual inspection of a 2-week glucose tracing for one patient (a common time window for clinical decision-making), it seems fairly clear that at least mean and variance are non-constant (Figure 5). However, it may be the case that over a year of data for the whole population, the data are stationary as daily fluctuations are smoothed. We thus only test for weak stationarity, which requires that (1) mean is constant over time, (2) variance is constant over time, and (3) autocovariance depends only on the time lag, not absolute time. 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.9\textwidth]{figs/04_acf.png}
-\caption{\label{fig:04}ACF (left) and PACF (right) plots across the population on the 2-week timescale.}
+\includegraphics[width=1.0\textwidth]{figs/05_tracing.png}
+\caption{\label{fig:05}2 week glucose tracing for one patient.}
 \end{figure}
 
-At the 2-week timescale shown above, the negative autocorrelation at lag 6 may be indicative of a clinical signature. One interpretation is that if a patient's estimated glucose is in general high relative to their baseline, their estimated glucose is statistically likely to revert to or drop below their baseline 3 months later. The 2 week window $\times$ lag 6 equals 12 weeks or about 3 months. In our patient population the typical endocrine clinic visit cadence is every 3 months, where insulin dosing changes and behavioral changes often occur, which could explain this lag 6 negative autocorrelation.
-
-\subsubsection{Mean-reversion}
-
-Mean-reversion is expected to be a characteristic of the CGM data, given the effect of insulin on glucose levels. Using the Ornstein-Uhlenbeck stochastic process, we estimate how strongly a patient's current deviation from their long-term equilibrium mean pulls them back in the opposite direction. The OU process $X_t$ is defined by the stochastic differential equation,
-
-\begin{equation}
-    dXt = \theta(\mu - X_t)dt + \sigma dW_t
-\end{equation}
-
-where $\theta$ is the speed of mean-reversion, $\mu$ is the long-term equilibrium mean, $\sigma > 0$ is the magnitude of random fluctuations, and $W_t$ is a standard Wiener process, i.e., Brownian motion where variance grows over time.
-
-We specifically focus on (1) the persistence of the trend $\phi$ via autoregressive coefficient and (2) the half-life of mean reversion (how long it takes for a deviation to decay by 50\%). The autoregressive coefficient was found to be relatively low with mean $0.32$ and median $0.27$, indicating faster mean-reversion in the data. Half-life values support this with a mean of $0.83$ periods and a median of $0.53$ periods, i.e., mean-reversion occurs within about 1 week. However, the right-skewness (mean $0.83 >$ median $0.53$) indicates that while most patients quickly return to their baseline, a subset maintains more persistent patterns over time. 
-
-\section{Frequency Domain Analysis}
-
-\subsection{Spectral density estimation}
-
-While autocorrelation is typically studied in the temporal domain, we can turn to the frequency domain to further examine the dynamics of autocorrelation and mean-reversion. Figure \ref{fig:05} shows the mean Lomb-Scargle periodogram across the population for all data. We use the Lomb-Scargle periodogram to account for most patients in the population having some missing data ($\leq 10\%$).
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.8\textwidth]{figs/06_lombscargle.png}
-\caption{\label{fig:05}Population mean Lomb-Scargle periodogram for all data.}
-\end{figure}
-
-The presence of multiple peaks, e.g., around $0.03$ and $0.14$, may indicate multiple autocorrelated structures in the CGM data; the OU half-life and ACF/PACF seem to support this. Physiologically, this makes sense: faster reversion may occur after glucose excursions due to insulin response and correction, reversion at a slower cadence may occur following intervention (e.g., physician changes a patient's basal rates to reduce excursions), and gradual autocorrelation structures encode general metabolic patterns. More work is needed to confirm these hypotheses.  
-
-\subsection{Phenotypic clustering with Lomb-Scargle}
-
-We can also use Lomb-Scargle phase and amplitude to identify phenotypes by periodicities. Projecting onto the linear least squares model that fits the Lomb-Scargle periodogram, the model is of form 
-
-$$
-y(t_j) = A \cos (\omega t_j) + B \sin (\omega t_j) + c.
-$$
-
-From the regression coefficients $A$ and $B$ at any given angular frequency, we can then compute the amplitude and phase offset.
-
-At the population level, the peak at the 24 hour period was found to have a higher amplitude at $16.39$ compared to the peaks at 12 hours (amplitude $6.76$), 6 hours (amplitude $1.87$), 8 hours (amplitude $0.77$), and 3 hours (amplitude $0.5$). At the patient level, this pattern does not persist, indicating that not everyone in the population shares the same glycemic patterns as expected. Identifying the top 3 periods based on amplitude, $61$ patients had the top periods of 8 hours, 12 hours, and 24 hours. 
-
-\subsection{Finding within-patient patterns with Lomb-Scargle}
-
-to write
-
-\section{Functional Data Analysis}
-
-CGM data has previously been examined through a functional data lens, treated as curves rather than discrete points which is considered better suited to capturing dynamic glucose patterns \cite{klonoff2025continuous}. FPCA, specifically, has also been applied to CGM data as a lower-dimensional representation \cite{gecili2021functional}.
-
-\subsection{Functional principal component analysis}
-
-We examine the dimensionality of the data using functional principal component analysis (FPCA), primarily to motivate usage of lower-dimensional representations for prediction and forecasting. 
-
-FPCA assumes that a complex curve can be approximated by a mean curve plus a weighted combination of a few characteristic patterns of variations. Figure \ref{fig:07} shows that 3 functional principal components capture the majority of the variation in the data. The explained variance ratio per component is $0.865$, $0.0789$, and $0.0358$, respectively.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.6\textwidth]{figs/08_fpca.png}
-\caption{\label{fig:07}Functional principal component analysis across the population.}
-\end{figure}
-
-This then indicates low dimensionality of the data with respect to temporal dynamics, despite having many patients and 1 year of data. However, standard FPCA does not capture how variation differs between patients and within a patient over time. To better decompose variance, work has been done in multilevel FPCA which decomposes covariance into separate levels before reducing dimensionality \cite{di2009multilevel}. Using multilevel FPCA with CGM data is ongoing work.
-
-When treating CGM data as functional, we must obtain curves from the data given that the sensor measures glucose at discrete time points. One way to obtain curves is to fit the data using splines, e.g., a basis spline, in which basis functions are built recursively over a vector of knots, multiplied by a weight, and summed together to form a smooth curve. Although a B-spline provides us with nice mathematical properties like continuity, standard Cox-de Boor recursion is $\mathcal{O}(p^2)$ for a degree-$p$ basis. Conversion methods and optimizations for faster evaluation do exist, however, for the sake of simple exploratory data analysis, we would like to see if there is a difference compared to smoothing data with a Gaussian filter and then performing PCA.
-
-We compare these methods using the empirical explained variance ratios, component cosine similarity, principal angles, score correlations, and reconstructed RMSE difference (Table \ref{tab:04}).
+Using the Augmented Dickey-Fuller (ADF) test, we first examine stationarity across the population for the whole year, performing the test for each patient and then aggregating over the population for efficiency. The null hypothesis is that the time series has a unit root (non-stationary) and the alternative is such that the time series has no unit root (stationary). Over the course of a year for the population, the data are largely stationary (Table \ref{tab:02}). 
 
 \begin{table}[H]
 \centering
-\begin{tabular}{l c }
+\begin{tabular}{lrrrrr}
 \toprule
-\textbf{Metric} & \textbf{Value} \\
+ & \% Stationary & Median ADF Statistic & IQR ADF Statistic & Median p-value & IQR p-value \\
 \midrule
-B-spline EVR & [0.7954, 0.1198, 0.0538] \\
-Gaussian EVR & [0.8018, 0.1161, 0.0482] \\
-Component absolute cosine similarity & [0.9998, 0.9963, 0.9873] \\
-PCC & [0.9998, 0.9957, 0.9652] \\
-Spearman's $\rho$ & [0.9997, 0.9923, 0.9531] \\
-RMSE & [4.009, 7.969, 16.162] \\
+ & 98.989899 & -36.569847 & 12.415077 & 0.000000 & 0.000000 \\
 \bottomrule
 \end{tabular}
-\caption{\label{tab:04}Comparing B-spline curves to Gaussian approximated curves.}
+\caption{\label{tab:02}ADF test results across the population.}
 \end{table}
 
-Based on these metrics, there do not appear to be substantial differences between the B-spline basis and the Gaussian filter. Both find similar amounts of variance in each mode, have similar component and subspace alignment, and have similar patient projection scores. 
+Randomly sampling 5 windows per patient for different timescales, however, it does seem to be the case that as the amount of time decreases, less of the data are stationary. At a 3-hour timescale, $15\%$ of patient windows were stationary compared to $95\%$ stationary at a 2-week timescale (Table \ref{tab:03}). Although, a smaller percentage of patient windows are stationary at a 6-hour timescale ($10.63\%$) compared to the 3-hour timescale. This may be an artifact of the randomly sampled windows for each patient; more work is needed to confirm this.
 
-\section{Concluding Remarks}
+\begin{table}[H]
+\centering
+\begin{tabular}{llrrrr}
+\toprule
+ & Timescale & \% Stationary & Median ADF Statistic & IQR ADF Statistic & Median p-value \\
+\midrule
+ & 3h & 15.172414 & -1.629429 & 1.663790 & 0.467790 \\
+ & 6h & 10.629067 & -1.784573 & 1.003444 & 0.388147 \\
+ & 12h & 18.064516 & -2.031932 & 1.085020 & 0.272750 \\
+ & 1d & 41.755889 & -2.675381 & 1.201616 & 0.078396 \\
+ & 2d & 69.491525 & -3.441186 & 1.454449 & 0.009633 \\
+ & 1w & 97.274633 & -6.269657 & 2.005394 & 0.000000 \\
+ & 2w & 97.955010 & -8.552876 & 2.214213 & 0.000000 \\
+\bottomrule
+\end{tabular}
+\caption{\label{tab:03}ADF test results across the population over time.}
+\end{table}
+
+The amount of data with respect to time is then likely to inform modeling choices. More data, e.g., months to years, may be needed for models that assume stationarity. 
+
+\subsection{Heteroscedasticity and autocorrelation}
+
+Heteroscedasticity characterizes the variance, or spread, of the residuals as non-constant over time. We would expect that glucose is heteroscedastic both between patients and within an individual patient over time due to hyperglycemic or hypoglycemic excursions that deviate from a patient’s baseline glucose levels. To test for heteroscedasticity and to see if it is autoregressively conditional, i.e., temporally clustered, we use Engle’s ARCH test. The ARCH test is a Lagrange Multiplier (LM) test that assesses the significance of autoregressive conditional heteroscedasticity effects by checking if the variance of residuals depends on past squared residuals. The null hypothesis is homoscedasticity where variance is constant over time. 
+
+The results for the population (Table 4) reject the null and show statistically significant ARCH effects.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+ & LM Statistic & LM p-value & F Statistic & F p-value \\
+\midrule
+ & 701938.496960 & 0.000000 & 154895.841424 & 0.000000 \\
+\bottomrule
+\end{tabular}
+\caption{\label{tab:04}Engle's ARCH test results across the population.}
+\end{table}
+
+Autocorrelation measures how closely a variable correlates with a lagged version of itself. Intuitively, it describes dependences among temporally neighboring values along a time series and how quickly the dependencies die out. With the CGM data as a univariate time series $x_t$, where $x$ is sampled at discrete time $t$ (5-minute intervals), the autocovariance function is conventional covariance applied to time-lagged versions of $x_t$. Autocorrelation is then obtained by dividing the autocovariance by the product of standard deviations. 
+
+For multiple lags, we plot autocorrelation and partial autocorrelation, calculating the ACF and PACF for each patient and taking the mean over the population.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\textwidth]{figs/06_acf.png}
+\caption{\label{fig:06}ACF and PACF across the population.}
+\end{figure}
+
+The decay in ACF appears relatively gradual with autocorrelation staying fairly high from lag 0 to lag 15, likely indicating that while glucose fluctuates over time, fluctuations occur more gradually rather than from one 5-minute reading to the next. Non-stationarity is also confirmed by the gradual decay. The PACF near 1.0 at lag 1 indicates strong first-order dependence, such that one reading is closely correlated to the immediately prior reading. A mean-reverting structure or AR(2) structure may be evidenced by the negative spike at lag 2 followed by much smaller values from lag 3 to lag 6, suggesting that when glucose moves in one direction, reversion does occur rather than continuing to compound at higher lags. This likely reflects the effect of insulin on glucose, particularly boluses or corrections administered to recover glucose to normal levels after excursions. 
+
+Examining how autocorrelation changes over timescales, as before we randomly sample windows for each patient before plotting. As expected, shorter timescales, e.g., 3 hours and 6 hours, show much faster decay compared to longer timescales.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\textwidth]{figs/07_acf_time.png}
+\caption{\label{fig:07}ACF and PACF across the population over time.}
+\end{figure}
+
+\section{Dimensionality Reduction}
+
+We examine the dimensionality of the data using principal component analysis, primarily to motivate usage of lower-dimensional representations for prediction and forecasting. Given the time series, PCA must be adapted to respect temporal ordering. In the literature, the concept of functional principal component analysis (FPCA) has been used for time series data \cite{sang2025functional}, and FPCA has been applied to CGM data for phenotyping and prediction tasks \cite{klonoff2025continuous,gecili2021functional}.
+
+FPCA assumes that a complex curve can be approximated by a mean curve plus a weighted combination of a few characteristic patterns of variation. It represents functions in the eigenbasis of the autocovariance operator to capture variation with as few components as possible. The first functional principal component depicts the dominant mode of variation, and we can use the obtained PC scores as predictors for modeling. However, it should also be noted that the results of FPCA have been found similar to using PCA with smoothed data, e.g., using a Gaussian filter on the data. 
+
+Figure \ref{fig:08} shows a comparison of the PCs from each of these methods. They clearly do not visually look the same and the explained variance ratios also differ: the ratio for FPCA is $[0.8851, 0.0906, 0.02423]$ and the ratio for approximated FPCA is $[0.7024, 0.0879, 0.0268]$. 
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\textwidth]{figs/08_fpca_comparison.png}
+\caption{\label{fig:08}B-spline functional PCs and Gaussian-approximated functional PCs.}
+\end{figure}
+
+This does seem, however, largely a function of the smoothness parameter sigma when applying the Gaussian filter to the data; we can increase sigma to obtain smoother curves (Figure \ref{fig:09}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\textwidth]{figs/09_fpca_comparison_smooth.png}
+\caption{\label{fig:09}B-spline functional PCs and smoother Gaussian-approximated functional PCs.}
+\end{figure}
+
+What remains interesting is how these lower-dimensional representations influence predictive modeling, particularly forecasting. While FPCA may capture more explained variance in its first PC compared to the approximated method, the smoothness of its representation may fail to capture more fine-grained variance which is clinically informative for glucose data in patients living with T1D. Properties like rate of decline towards hypoglycemia or climb towards hyperglycemia, minimum and maximum glucose values, and glycemic events in general may not be well-represented. These are often properties of interest in clinical decision-making and predictive modeling. The representations that best suit the goals should thus be used. In effect, then, while the data surely inform modeling, the aims of modeling also inform how we represent the data.
 
 \bibliographystyle{ieeetr}
 \bibliography{stats}
+
+\section{Appendix A. Relation to clinical metrics}
+
+Patients with similar clinical CGM metrics may exhibit different glucose dynamics and patterns. For 2 weeks of data, we compute clinical CGM metrics such as the glucose management indicator (GMI), which is an estimated HbA1c measure meant to provide an summary of glucose trends. The GMI has been a useful tool in diabetes management and for care teams to make treatment decisions \cite{carlson2020hba1c}. Comparing patients with similar GMI values for this 2 week window, we obtain the following plots. 
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\textwidth]{figs/appendix_2.png}
+\caption{\label{fig:10}Glucose traces for patients with GMI around 7\%.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\textwidth]{figs/appendix_1.png}
+\caption{\label{fig:11}Glucose traces for patients with GMI around 8\%.}
+\end{figure}
+
+For a GMI around 7\% and a GMI around 8\%, there are clear differences in the glucose tracings, particularly in relation to maximum values above range and the rate at which glucose rises and falls. The clinical metrics alone may then not fully capture these properties adequately for prediction and forecasting tasks.
 
 \end{document}

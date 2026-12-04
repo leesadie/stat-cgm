@@ -22,12 +22,14 @@ ipykernel==7.4.0
 ipython==9.18.1
 ipython_pygments_lexers==1.1.1
 jedi==0.20.1
+Jinja2==3.1.6
 joblib==1.6.0
 jupyter_client==8.10.0
 jupyter_core==5.9.1
 kiwisolver==1.5.1
 lazy-loader==0.6
 llvmlite==0.50.0
+MarkupSafe==3.0.4
 matplotlib==3.11.2
 matplotlib-inline==0.2.2
 mpmath==1.3.0
